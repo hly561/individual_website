@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图片查看</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{display:flex;flex-direction:column;background:#0b0b0b;color:#eee;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+    .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#141414;border-bottom:1px solid #222}
+    .bar button{background:#1f1f1f;color:#eee;border:1px solid #2b2b2b;padding:6px 10px;border-radius:6px;cursor:pointer}
+    .bar input[type=range]{width:160px}
+    .wrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;cursor:grab}
+    .wrap.dragging{cursor:grabbing}
+    .canvas{transform-origin:center center;user-select:none;-webkit-user-drag:none}
+    .hint{margin-left:auto;font-size:12px;color:#9aa0a6}
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button id="fit">适应窗口</button>
+    <button id="minus">-</button>
+    <input id="slider" type="range" min="10" max="300" value="100">
+    <button id="plus">+</button>
+    <div class="hint">滚轮可缩放，双击重置为 100%</div>
+  </div>
+  <div class="wrap">
+    <img id="img" class="canvas" alt="image">
+  </div>
+  <script>
+    const p=new URLSearchParams(location.search);const src=p.get('src')||'';const img=document.getElementById('img');const sld=document.getElementById('slider');const minus=document.getElementById('minus');const plus=document.getElementById('plus');const fit=document.getElementById('fit');const wrap=document.querySelector('.wrap');let scale=1;let tx=0,ty=0;let dragging=false, sx=0, sy=0, btx=0, bty=0;function apply(){img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';sld.value=String(Math.round(scale*100))}function setBySlider(v){scale=Math.max(0.1,Math.min(3,v/100));apply()}function fitToScreen(){if(!img.complete)return;const w=img.naturalWidth,h=img.naturalHeight;const vw=window.innerWidth-40,vh=window.innerHeight-80;const r=Math.min(vw/w,vh/h,1);scale=r;tx=0;ty=0;apply()}img.src=src;img.setAttribute('draggable','false');img.addEventListener('load',()=>{fitToScreen()});sld.addEventListener('input',e=>setBySlider(Number(e.target.value)));minus.addEventListener('click',()=>setBySlider(Number(sld.value)-10));plus.addEventListener('click',()=>setBySlider(Number(sld.value)+10));fit.addEventListener('click',fitToScreen);wrap.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY>0?-0.1:0.1;scale=Math.max(0.1,Math.min(3,scale+d));apply()},{passive:false});img.addEventListener('dblclick',()=>{scale=1;tx=0;ty=0;apply()});function onDown(x,y){dragging=true;sx=x;sy=y;btx=tx;bty=ty;wrap.classList.add('dragging')}function onMove(x,y){if(!dragging)return;tx=btx+(x-sx);ty=bty+(y-sy);apply()}function onUp(){dragging=false;wrap.classList.remove('dragging')}wrap.addEventListener('mousedown',e=>{onDown(e.clientX,e.clientY)});window.addEventListener('mousemove',e=>onMove(e.clientX,e.clientY));window.addEventListener('mouseup',onUp);wrap.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.touches[0];onDown(t.clientX,t.clientY)}});wrap.addEventListener('touchmove',e=>{if(e.touches.length===1){const t=e.touches[0];onMove(t.clientX,t.clientY)}});wrap.addEventListener('touchend',onUp);
+  </script>
+</body>
+</html>

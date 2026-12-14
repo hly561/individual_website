@@ -14,7 +14,7 @@ import {
   portfolioDocuments,
   type KnowledgeEntry,
   type PortfolioDocument
-} from './_knowledge-data';
+} from './_knowledge-data.js';
 
 const DEFAULT_BASE_URL = 'https://dashscope.aliyuncs.com/compatible-mode/v1';
 const DEFAULT_EMBEDDING_MODEL = 'text-embedding-v3';

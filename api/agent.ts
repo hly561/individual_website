@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { runAgentStream, type AgentEvent, type ChatMessage } from './_agent';
+import { runAgentStream, type AgentEvent, type ChatMessage } from './_agent.js';
 
 // 前端唯一入口：POST /api/agent { messages }
 // 以 NDJSON 流式返回，每行一个事件：{"type":"status"|"text"|"error", ...}

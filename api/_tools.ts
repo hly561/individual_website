@@ -10,7 +10,7 @@ import {
   openKnowledge,
   listDocuments,
   openDocument
-} from './_knowledge';
+} from './_knowledge.js';
 
 interface ToolProperty {
   type: 'string' | 'boolean';

@@ -1,7 +1,7 @@
 // Agent 核心逻辑：本地开发（Vite 中间件）与线上（Vercel Function）共用同一份实现。
 // 密钥与系统提示词只在服务端，绝不进入前端产物，也不接受前端传入。
 
-import { TOOL_DEFINITIONS, executeTool } from './_tools';
+import { TOOL_DEFINITIONS, executeTool } from './_tools.js';
 
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant' | 'tool';
